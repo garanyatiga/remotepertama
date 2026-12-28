@@ -9,21 +9,21 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#5436c4">
-<link rel="canonical" href="https://garanyatiga.github.io/loker/">
+<link rel="canonical" href="https://garanyatiga.id/remotepertama/">
 <meta name="google-site-verification" content="3UFVEuaM7oN24YXWcg7-YNAkMh2xKLR9rV6t3d4jb-Q" />
 <meta name="robots" content="index, follow">
 <meta property="og:site_name" content="Remote Pertama">
 <meta property="og:title" content="Lowongan kerja remote untuk pemula, bisa dari Indonesia">
 <meta property="og:description" content="Lowongan remote yang bisa dilamar dari Indonesia. Gratis, tanpa daftar, diperbarui tiap Senin. Oleh @garanyatiga.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://garanyatiga.github.io/loker/">
-<meta property="og:image" content="https://garanyatiga.github.io/loker/og-remote-pertama.jpg">
+<meta property="og:url" content="https://garanyatiga.id/remotepertama/">
+<meta property="og:image" content="https://garanyatiga.id/remotepertama/og-remote-pertama.jpg">
 <meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Remote Pertama: lowongan kerja remote untuk pemula, bisa dari Indonesia">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Remote Pertama","alternateName":"Lowongan kerja remote untuk pemula","url":"https://garanyatiga.github.io/loker/","inLanguage":"id-ID","description":"Kumpulan lowongan kerja remote untuk pemula yang bisa dilamar dari Indonesia.","logo":"https://garanyatiga.github.io/loker/apple-touch-icon.png","author":{"@type":"Person","name":"Rizal Sukmanagara","sameAs":["https://www.threads.com/@garanyatiga"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Remote Pertama","alternateName":"Lowongan kerja remote untuk pemula","url":"https://garanyatiga.id/remotepertama/","inLanguage":"id-ID","description":"Kumpulan lowongan kerja remote untuk pemula yang bisa dilamar dari Indonesia.","logo":"https://garanyatiga.id/remotepertama/apple-touch-icon.png","author":{"@type":"Person","name":"Rizal Sukmanagara","sameAs":["https://www.threads.com/@garanyatiga"]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -1018,7 +1018,7 @@ function draw(keep){
   <div class="act"><span class="go">Lamar di situs asli${ic('ext')}</span><span class="src">via ${esc(j.src)}</span></div></a><button type="button" class="sv" data-u="${esc(j.u)}" aria-pressed="${S.has(j.u)}" aria-label="Simpan lowongan ${esc(j.t)}" title="Simpan">${ic('bm')}</button><button type="button" class="sh" data-k="${esc(j.u)}" aria-expanded="false" aria-label="Bagikan lowongan ${esc(j.t)}" title="Bagikan">${ic('share')}</button></div>`).join('')+(np>1?`<nav class="pg" aria-label="Halaman lowongan"><button type="button" data-pg="-1"${pg?'':' disabled'}>${ic('left')}<span>Sebelumnya</span></button><span class="pg-n" aria-live="polite">${pg+1}<i>/</i>${np}</span><button type="button" data-pg="1"${pg<np-1?'':' disabled'}><span>Berikutnya</span>${ic('right')}</button></nav>`:'')
  :`<div class="empty">${mode==='sav'&&!J.length?'Tekan ikon simpan di kartu lowongan, nanti muncul di sini. Tersimpan di browser ini aja, tanpa daftar.':'Belum ada lowongan yang cocok. Coba kata lain atau pilih bidang lain.'}</div>`;
 }
-const SITE='https://garanyatiga.github.io/loker/';
+const SITE='https://garanyatiga.id/remotepertama/';
 function shareText(j){return `${j.t} di ${j.c}. Kerja remote, terbuka untuk: ${j.geo}.\nLamar: ${j.u}\n\nLowongan remote lain untuk pemula: ${SITE}`}
 function closeShare(){document.querySelectorAll('.shm').forEach(m=>m.remove());document.querySelectorAll('.sh[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'))}
 function shareMenu(b){
@@ -1149,7 +1149,7 @@ if(NOTIF.url){
  if(st==='p')setTimeout(()=>ajak(cat0),1200);
 }
 const GC='remotepertama';
-if(GC&&location.hostname.endsWith('github.io')){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;document.head.appendChild(g)}
+if(GC&&(location.hostname==='garanyatiga.id'||location.hostname.endsWith('github.io'))){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;document.head.appendChild(g)}
 fetch('data/jobs.json?v='+Date.now()).then(r=>r.json()).then(d=>{
  const lv=j=>({...j,lv:j.lv||(j.beg?lvOf(j.t):''),rp:rp(j),id:/\bbahasa\b|indonesian/i.test(j.t)});
  A=(d.jobs||[]).map(lv).sort((a,b)=>a.d<b.d?1:-1);

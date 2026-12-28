@@ -4,7 +4,7 @@ Server kecil untuk halaman `cek-inggris/`. Ini versi publik Juru: siapa pun di s
 
 - cuma untuk dua tugas: cek email lamaran dan cek jawaban interview (perintah ke Gemini dibuat di server, bukan di browser)
 - tiap pengunjung dapat **5 cek per hari**, dan semua pengunjung digabung paling banyak **300 cek per hari**, supaya kuota Gemini aman
-- cuma melayani `https://garanyatiga.github.io`
+- cuma melayani `https://garanyatiga.id` dan `https://garanyatiga.github.io`
 - alamat IP pengunjung tidak disimpan, cuma sidik acak yang berganti tiap hari
 - kalau Gemini gagal atau sibuk, jatah pengunjung tidak terpakai
 

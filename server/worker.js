@@ -10,7 +10,7 @@
 //   GEMINI_API_KEY   (Secret, wajib)   key Google AI Studio. Sebaiknya dari project terpisah
 //                                      dari Juru pribadimu, supaya kuotanya tidak tercampur.
 //   DB               (Binding D1, wajib) database untuk menghitung pemakaian. Tabelnya dibuat otomatis.
-//   ALLOWED_ORIGIN   (Text, opsional)  default https://garanyatiga.github.io
+//   ALLOWED_ORIGIN   (Text, opsional)  default https://garanyatiga.id dan https://garanyatiga.github.io
 //   BATAS_PER_ORANG  (Text, opsional)  berapa kali per pengunjung per hari, default 5
 //   BATAS_TOTAL      (Text, opsional)  berapa kali untuk semua pengunjung per hari, default 300
 //   MODEL            (Text, opsional)  default gemini-flash-lite-latest
@@ -78,7 +78,7 @@ susunannya jelas (situasi, apa yang dilakukan, hasilnya), panjangnya pas untuk d
 };
 
 function asalDiizinkan(env) {
-  return String(env.ALLOWED_ORIGIN || "https://garanyatiga.github.io")
+  return String(env.ALLOWED_ORIGIN || "https://garanyatiga.id,https://garanyatiga.github.io")
     .split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
 }
 

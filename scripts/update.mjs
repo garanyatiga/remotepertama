@@ -359,7 +359,7 @@ async function main() {
 }
 
 // Tulis daftar lowongan langsung ke HTML dan sitemap, supaya Google bisa membaca isinya tanpa menjalankan JavaScript.
-const SITE = 'https://garanyatiga.github.io/loker/';
+const SITE = 'https://garanyatiga.id/remotepertama/';
 // Halaman lain yang masuk sitemap: tiap folder yang punya index.html dan tidak memakai noindex.
 // Jadi saat sebuah halaman dirilis (noindex dihapus), halaman itu otomatis ikut masuk sitemap.
 async function publicPages() {
