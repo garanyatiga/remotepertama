@@ -139,18 +139,27 @@ async function getJSON(url, tries = 2) {
   return null;
 }
 
+// Jobicy: endpoint terpadu /api/jobs dengan halaman lanjutan (nextCursor). Sejak Jan 2027 geo "indonesia" dan "asia"
+// disamakan dengan "apac", dan "anywhere" selalu tersaring (lihat make), jadi cukup ambil semua halaman APAC.
+// Gaji memakai salaryMin/salaryMax + salaryPeriod (dulu annualSalaryMin/Max).
 async function jobicy() {
   const out = [], seen = new Set();
-  const inds = ['', 'supporting', 'marketing', 'copywriting', 'design-multimedia', 'admin', 'accounting-finance', 'hr', 'sales', 'education', 'seo', 'smm', 'business', 'management'];
-  for (const geo of ['apac', 'asia', 'anywhere', 'indonesia']) for (const ind of inds) {
-    const j = await getJSON(`https://jobicy.com/api/v2/remote-jobs?count=100&geo=${geo}${ind ? '&industry=' + ind : ''}`);
-    for (const x of j?.jobs || []) {
-      if (seen.has(x.id)) continue; seen.add(x.id);
+  const per = { annual: 'tahun', yearly: 'tahun', monthly: 'bulan', weekly: 'minggu', hourly: 'jam' };
+  let cursor = '';
+  for (let page = 0; page < 20; page++) {
+    const j = await getJSON(`https://jobicy.com/api/jobs?geo=apac&count=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
+    const jobs = j?.jobs || [];
+    let fresh = 0;
+    for (const x of jobs) {
+      if (seen.has(x.id)) continue; seen.add(x.id); fresh++;
       out.push(make({
         title: x.jobTitle, company: x.companyName, geoText: x.jobGeo, type: (x.jobType || []).join(' '), level: x.jobLevel,
-        date: x.pubDate, salary: money(x.annualSalaryMin, x.annualSalaryMax, x.salaryCurrency), url: x.url, src: 'Jobicy', desc: x.jobDescription || x.jobExcerpt,
+        date: x.pubDate, salary: money(x.salaryMin ?? x.annualSalaryMin, x.salaryMax ?? x.annualSalaryMax, x.salaryCurrency, per[x.salaryPeriod] || 'tahun'),
+        url: x.url, src: 'Jobicy', desc: x.jobDescription || x.jobExcerpt,
       }));
     }
+    if (!fresh || !j?.hasMore || !j?.nextCursor) break;
+    cursor = j.nextCursor;
     await sleep(700);
   }
   return out;
@@ -224,15 +233,6 @@ async function himalayas() {
     await sleep(1500);
   }
   return out;
-}
-
-// Working Nomads: daftar lowongan terbaru dalam satu JSON.
-async function workingnomads() {
-  const j = await getJSON('https://www.workingnomads.com/api/exposed_jobs/');
-  return (Array.isArray(j) ? j : []).map(x => make({
-    title: x.title, company: x.company_name, geoText: x.location, type: x.tags,
-    date: x.pub_date, url: x.url, src: 'Working Nomads', desc: x.description,
-  }));
 }
 
 // Sistem rekrutmen lain yang dipakai banyak perusahaan remote: Workable, SmartRecruiters, Recruitee.
@@ -334,7 +334,7 @@ export function finalize(all) {
 
 async function main() {
   const file = new URL('../data/jobs.json', import.meta.url);
-  const sources = { Jobicy: jobicy, 'Remote OK': remoteok, 'RemoteJobs.org': remotejobsorg, Himalayas: himalayas, 'Working Nomads': workingnomads, 'Karier resmi perusahaan': companies };
+  const sources = { Jobicy: jobicy, 'Remote OK': remoteok, 'RemoteJobs.org': remotejobsorg, Himalayas: himalayas, 'Karier resmi perusahaan': companies };
   const all = [], counts = {};
   for (const [name, fn] of Object.entries(sources)) {
     console.log('Mengambil', name);
